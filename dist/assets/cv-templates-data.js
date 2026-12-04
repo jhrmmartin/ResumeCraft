@@ -328,10 +328,22 @@ export async function encodeResumeSyncUrl(resume) {
   delete qrCompact.sectionVisibility;
   let qrUrl = await compressObjToUrl(qrCompact, origin);
   if (qrUrl.length > 2850 && Array.isArray(qrCompact.experience)) {
-    qrCompact.experience = qrCompact.experience.slice(0, 3);
+    qrCompact.experience = qrCompact.experience.slice(0, 2);
     qrUrl = await compressObjToUrl(qrCompact, origin);
   }
-  return { url: qrUrl.length <= 2850 ? qrUrl : url, strippedPhoto };
+  if (qrUrl.length > 2850 && Array.isArray(qrCompact.projects)) {
+    qrCompact.projects = qrCompact.projects.slice(0, 2);
+    qrUrl = await compressObjToUrl(qrCompact, origin);
+  }
+  if (qrUrl.length > 2850 && Array.isArray(qrCompact.skills)) {
+    qrCompact.skills = qrCompact.skills.slice(0, 3);
+    qrUrl = await compressObjToUrl(qrCompact, origin);
+  }
+  if (qrUrl.length > 2850 && qrCompact.summary) {
+    qrCompact.summary = String(qrCompact.summary).slice(0, 220);
+    qrUrl = await compressObjToUrl(qrCompact, origin);
+  }
+  return { url: qrUrl, strippedPhoto };
 }
 
 export async function decodeSyncHashToken(hashStr) {
