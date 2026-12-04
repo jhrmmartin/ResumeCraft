@@ -1397,8 +1397,8 @@ function wireEvents() {
     });
   });
 
-  window.addEventListener('hashchange', () => {
-    if (loadFromUrlHashIfPresent()) {
+  window.addEventListener('hashchange', async () => {
+    if (await loadFromUrlHashIfPresent()) {
       syncControlsFromState();
       renderCVPreview();
     }
@@ -1408,19 +1408,44 @@ function wireEvents() {
 // =========================================================
 // PHONE SYNC (#sync= URL HASH + JSON BACKUP + ISO QR SVG)
 // =========================================================
-function toBase64Url(str) {
-  const bytes = new TextEncoder().encode(str);
+function bytesToBase64Url(bytes) {
   let bin = '';
   for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-function fromBase64Url(b64u) {
+function base64UrlToBytes(b64u) {
   const b64 = b64u.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64u.length + 3) % 4);
   const bin = atob(b64);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
+  return bytes;
+}
+
+async function compressStringDeflate(str) {
+  const rawBytes = new TextEncoder().encode(str);
+  if (typeof CompressionStream === 'undefined') {
+    return { prefix: '', encoded: bytesToBase64Url(rawBytes) };
+  }
+  const cs = new CompressionStream('deflate-raw');
+  const writer = cs.writable.getWriter();
+  writer.write(rawBytes);
+  writer.close();
+  const buf = await new Response(cs.readable).arrayBuffer();
+  return { prefix: 'z.', encoded: bytesToBase64Url(new Uint8Array(buf)) };
+}
+
+async function decompressSyncToken(token) {
+  if (token.startsWith('z.') && typeof DecompressionStream !== 'undefined') {
+    const bytes = base64UrlToBytes(token.slice(2));
+    const ds = new DecompressionStream('deflate-raw');
+    const writer = ds.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    const buf = await new Response(ds.readable).arrayBuffer();
+    return new TextDecoder().decode(new Uint8Array(buf));
+  }
+  return new TextDecoder().decode(base64UrlToBytes(token));
 }
 
 function buildCompactSyncPayload() {
@@ -1445,18 +1470,18 @@ function buildCompactSyncPayload() {
   };
 }
 
-function buildSyncUrl() {
+async function buildSyncUrl() {
   const payload = buildCompactSyncPayload();
-  const encoded = toBase64Url(JSON.stringify(payload));
+  const { prefix, encoded } = await compressStringDeflate(JSON.stringify(payload));
   const baseUrl = window.location.href.split('#')[0];
-  return `${baseUrl}#sync=${encoded}`;
+  return `${baseUrl}#sync=${prefix}${encoded}`;
 }
 
-function loadFromUrlHashIfPresent() {
+async function loadFromUrlHashIfPresent() {
   const hash = window.location.hash || '';
   if (!hash.startsWith('#sync=')) return false;
   try {
-    const jsonStr = fromBase64Url(hash.slice(6));
+    const jsonStr = await decompressSyncToken(hash.slice(6));
     const data = JSON.parse(jsonStr);
     if (!data || !data.cv) return false;
     const tpl = getTemplateMeta(data.t);
@@ -1536,8 +1561,9 @@ function importJsonBackup(file) {
   reader.readAsText(file);
 }
 
-function refreshSyncModalUI() {
-  const syncUrl = buildSyncUrl();
+async function refreshSyncModalUI() {
+  if (el.syncUrlInput) el.syncUrlInput.value = 'Generating sync link...';
+  const syncUrl = await buildSyncUrl();
   if (el.syncUrlInput) el.syncUrlInput.value = syncUrl;
   if (el.syncPhotoNote) {
     el.syncPhotoNote.textContent = state.photo.isCustom
@@ -1790,9 +1816,11 @@ function generateQrSvg(text) {
 }
 
 // Initialize App
-loadFromUrlHashIfPresent();
-buildStaticUI();
-syncControlsFromState();
-renderCVPreview();
-wireEvents();
+(async function initApp() {
+  await loadFromUrlHashIfPresent();
+  buildStaticUI();
+  syncControlsFromState();
+  renderCVPreview();
+  wireEvents();
+})();
 

@@ -141,7 +141,21 @@ html, body {
 }
 
 .topbar-select-tpl {
-  max-width: 148px;
+  max-width: 128px;
+}
+
+.topbar-select-paper {
+  max-width: 126px;
+}
+
+.topbar-select-margin {
+  max-width: 108px;
+}
+
+@media (max-width: 1340px) {
+  .brand-sub {
+    display: none;
+  }
 }
 
 .topbar-select:focus {
