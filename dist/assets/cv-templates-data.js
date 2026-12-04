@@ -250,17 +250,51 @@ function base64UrlToBytes(b64u) {
   return bytes;
 }
 
-export async function encodeResumeSyncUrl(resume) {
-  const clean = JSON.parse(JSON.stringify(resume));
-  clean.snapshots = [];
-  delete clean.targetJobDescription;
-  delete clean.scratchpadNotes;
-  let strippedPhoto = false;
-  if (clean.personalInfo?.photoDataUrl && clean.personalInfo.photoDataUrl.length > 1500) {
-    delete clean.personalInfo.photoDataUrl;
-    strippedPhoto = true;
+function uid(prefix = 'id') {
+  return `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function stripEmptyAndIds(obj) {
+  if (Array.isArray(obj)) {
+    return obj.map(stripEmptyAndIds);
   }
-  const rawBytes = new TextEncoder().encode(JSON.stringify(clean));
+  if (obj && typeof obj === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(obj)) {
+      if (k === 'id' || k === 'snapshots' || k === 'targetJobDescription' || k === 'scratchpadNotes') continue;
+      if (k === 'visible' && v === true) continue;
+      if (v === '' || v === null || v === undefined) continue;
+      if (Array.isArray(v) && v.length === 0) continue;
+      out[k] = stripEmptyAndIds(v);
+    }
+    return out;
+  }
+  return obj;
+}
+
+function restoreIds(obj) {
+  if (!obj || typeof obj !== 'object') return obj;
+  const fixArr = (arr, pfx) => (Array.isArray(arr) ? arr.map(item => {
+    const next = { id: item.id || uid(pfx), visible: item.visible !== false, ...item };
+    if (Array.isArray(next.bullets)) {
+      next.bullets = next.bullets.map(b => (typeof b === 'string' ? { id: uid('b'), text: b, visible: true } : { id: b.id || uid('b'), visible: b.visible !== false, ...b }));
+    }
+    return next;
+  }) : []);
+  if (obj.experience) obj.experience = fixArr(obj.experience, 'exp');
+  if (obj.education) obj.education = fixArr(obj.education, 'edu');
+  if (obj.projects) obj.projects = fixArr(obj.projects, 'proj');
+  if (obj.skills) obj.skills = fixArr(obj.skills, 'sk');
+  if (obj.certifications) obj.certifications = fixArr(obj.certifications, 'cert');
+  if (obj.leadership) obj.leadership = fixArr(obj.leadership, 'lead');
+  if (obj.publications) obj.publications = fixArr(obj.publications, 'pub');
+  if (obj.customItems) obj.customItems = fixArr(obj.customItems, 'cust');
+  if (obj.coreHighlights) obj.coreHighlights = fixArr(obj.coreHighlights, 'hl');
+  return obj;
+}
+
+async function compressObjToUrl(obj, origin) {
+  const rawBytes = new TextEncoder().encode(JSON.stringify(obj));
   let token = '';
   if (typeof CompressionStream !== 'undefined') {
     const cs = new CompressionStream('deflate-raw');
@@ -272,11 +306,32 @@ export async function encodeResumeSyncUrl(resume) {
   } else {
     token = bytesToBase64Url(rawBytes);
   }
+  return `${origin}/editor#sync=${token}`;
+}
+
+export async function encodeResumeSyncUrl(resume) {
   const origin = window.location.origin;
-  return {
-    url: `${origin}/editor#sync=${token}`,
-    strippedPhoto
-  };
+  const clean = JSON.parse(JSON.stringify(resume));
+  let strippedPhoto = false;
+  if (clean.personalInfo?.photoDataUrl && clean.personalInfo.photoDataUrl.length > 1500) {
+    delete clean.personalInfo.photoDataUrl;
+    strippedPhoto = true;
+  }
+  const compact = stripEmptyAndIds(clean);
+  const url = await compressObjToUrl(compact, origin);
+  if (url.length <= 2850) {
+    return { url, strippedPhoto };
+  }
+  // Progressive trim so QR code is always scannable even for very long multi-page CVs
+  const qrCompact = JSON.parse(JSON.stringify(compact));
+  delete qrCompact.sectionTitles;
+  delete qrCompact.sectionVisibility;
+  let qrUrl = await compressObjToUrl(qrCompact, origin);
+  if (qrUrl.length > 2850 && Array.isArray(qrCompact.experience)) {
+    qrCompact.experience = qrCompact.experience.slice(0, 3);
+    qrUrl = await compressObjToUrl(qrCompact, origin);
+  }
+  return { url: qrUrl.length <= 2850 ? qrUrl : url, strippedPhoto };
 }
 
 export async function decodeSyncHashToken(hashStr) {
@@ -295,7 +350,7 @@ export async function decodeSyncHashToken(hashStr) {
   } else {
     jsonStr = new TextDecoder().decode(base64UrlToBytes(token));
   }
-  return JSON.parse(jsonStr);
+  return restoreIds(JSON.parse(jsonStr));
 }
 
 const QR_LEVEL_L = [
