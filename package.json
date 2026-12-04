@@ -1,0 +1,10 @@
+{
+  "name": "resumecraft",
+  "version": "1.0.0",
+  "description": "ResumeCraft Studio — Curriculum Vitae Builder with 6 CV Templates, live editing, photo framing, color themes, paper sizes, print formatting, and PDF export.",
+  "scripts": {
+    "dev": "python3 -m http.server 5173",
+    "start": "python3 -m http.server 5173"
+  },
+  "private": true
+}

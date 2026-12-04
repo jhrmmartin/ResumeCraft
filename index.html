@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeCraft Studio — Curriculum Vitae Builder &amp; Templates</title>
+  <meta name="description" content="Create, customize, and export professional Curriculum Vitae (CV) templates with live editing, photo framing, custom color themes, A4/Letter/Legal paper sizes, and print/PDF export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:ital,wght@0,500;0,700;1,400&family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+  <style id="dynamic-print-style"></style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="app-topbar" role="banner">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <line x1="10" y1="9" x2="8" y2="9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">ResumeCraft</h1>
+          <span class="brand-sub">CV Template Studio</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="topbar-group">
+          <button type="button" id="btn-open-templates-modal" class="btn btn-subtle" title="Browse all 6 Curriculum Vitae Templates">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1"/>
+              <rect x="14" y="3" width="7" height="9" rx="1"/>
+              <rect x="3" y="15" width="7" height="6" rx="1"/>
+              <rect x="14" y="15" width="7" height="6" rx="1"/>
+            </svg>
+            <span>6 CV Templates</span>
+          </button>
+          <select id="template-select" class="topbar-select topbar-select-tpl" aria-label="Choose CV Template"></select>
+          <button type="button" id="btn-load-sample" class="btn btn-subtle" title="Load this template's curated persona sample content">
+            Sample
+          </button>
+        </div>
+
+        <div class="topbar-divider"></div>
+
+        <div class="topbar-group">
+          <label for="paper-size-select" class="topbar-label">Paper</label>
+          <select id="paper-size-select" class="topbar-select" aria-label="Paper Size">
+            <option value="a4">A4 (210×297mm)</option>
+            <option value="letter">US Letter (8.5×11")</option>
+            <option value="legal">US Legal (8.5×14")</option>
+          </select>
+
+          <select id="print-margin-select" class="topbar-select" aria-label="Print Margin Format">
+            <option value="bleed">Full Bleed (0mm)</option>
+            <option value="standard">Margin (8mm)</option>
+          </select>
+        </div>
+
+        <div class="topbar-divider"></div>
+
+        <label class="inline-edit-toggle" for="toggle-inline-edit" title="Edit text directly on the CV page preview">
+          <input type="checkbox" id="toggle-inline-edit" checked />
+          <span>Direct Edit</span>
+        </label>
+
+        <div class="topbar-actions">
+          <button type="button" id="btn-phone-sync" class="btn btn-outline" title="Sync resume to your phone via QR code, link, or JSON backup">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+            <span>Phone Sync</span>
+          </button>
+          <button type="button" id="btn-print-cv" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            <span>Print</span>
+          </button>
+          <button type="button" id="btn-export-pdf" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Export PDF</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <div class="workspace">
+      <!-- Left Editor Panel -->
+      <aside class="editor-sidebar" aria-label="CV Editor Controls">
+        <nav class="editor-tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="tab-design" role="tab" aria-selected="true" id="nav-tab-design">Templates &amp; Colors</button>
+          <button type="button" class="tab-btn" data-tab="tab-personal" role="tab" aria-selected="false" id="nav-tab-personal">Personal &amp; Photo</button>
+          <button type="button" class="tab-btn" data-tab="tab-experience" role="tab" aria-selected="false" id="nav-tab-experience">Experience</button>
+          <button type="button" class="tab-btn" data-tab="tab-education" role="tab" aria-selected="false" id="nav-tab-education">Education</button>
+          <button type="button" class="tab-btn" data-tab="tab-skills" role="tab" aria-selected="false" id="nav-tab-skills">Skills &amp; More</button>
+        </nav>
+
+        <div class="editor-panels">
+          <!-- TAB 1: DESIGN (Templates, Colors, Typography) -->
+          <section id="tab-design" class="tab-panel is-active" role="tabpanel">
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Choose CV Template (6 Designs)</h2>
+                <label class="mini-check">
+                  <input type="checkbox" id="toggle-keep-data" checked />
+                  <span>Keep my edits on switch</span>
+                </label>
+              </div>
+              <div id="template-gallery" class="template-gallery"></div>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Color Theme</h2>
+                <button type="button" id="btn-reset-colors" class="btn-link">Reset Template Colors</button>
+              </div>
+
+              <div class="color-grid">
+                <label class="color-field">
+                  <span class="color-label">Primary / Sidebar</span>
+                  <div class="color-input-wrap">
+                    <input type="color" id="color-primary" />
+                    <code id="color-primary-hex">#122338</code>
+                  </div>
+                </label>
+                <label class="color-field">
+                  <span class="color-label">Accent / Highlight</span>
+                  <div class="color-input-wrap">
+                    <input type="color" id="color-accent" />
+                    <code id="color-accent-hex">#c99e5a</code>
+                  </div>
+                </label>
+                <label class="color-field">
+                  <span class="color-label">Page Background</span>
+                  <div class="color-input-wrap">
+                    <input type="color" id="color-bg" />
+                    <code id="color-bg-hex">#f9f8f6</code>
+                  </div>
+                </label>
+                <label class="color-field">
+                  <span class="color-label">Body Text</span>
+                  <div class="color-input-wrap">
+                    <input type="color" id="color-text" />
+                    <code id="color-text-hex">#1f2937</code>
+                  </div>
+                </label>
+              </div>
+
+              <div class="sub-label">Curated Color Palettes</div>
+              <div id="palette-presets" class="palette-presets"></div>
+            </div>
+
+            <div class="panel-section">
+              <h2 class="panel-title">Typography &amp; Page Fit</h2>
+              <div class="form-field">
+                <label for="font-family-select">Font Pairing</label>
+                <select id="font-family-select" class="form-control"></select>
+              </div>
+              <div class="form-field">
+                <div class="range-label-row">
+                  <label for="content-scale-range">Content Scale</label>
+                  <span id="content-scale-val" class="range-val">100%</span>
+                </div>
+                <input type="range" id="content-scale-range" min="85" max="110" step="1" value="100" />
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: PERSONAL & PHOTO -->
+          <section id="tab-personal" class="tab-panel" role="tabpanel">
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Profile Photo</h2>
+                <label class="mini-check">
+                  <input type="checkbox" id="toggle-show-photo" checked />
+                  <span>Show Photo</span>
+                </label>
+              </div>
+
+              <div class="photo-studio">
+                <div class="photo-preview-box">
+                  <img id="editor-photo-thumb" alt="Current profile avatar" />
+                </div>
+                <div class="photo-actions">
+                  <label for="photo-upload-input" class="btn btn-outline btn-sm upload-btn">
+                    Upload Image (PNG / JPG)
+                  </label>
+                  <input type="file" id="photo-upload-input" accept="image/*" hidden />
+                  <div class="form-field compact">
+                    <label for="photo-shape-select">Photo Frame Shape</label>
+                    <select id="photo-shape-select" class="form-control">
+                      <option value="default">Template Default</option>
+                      <option value="circle">Circle</option>
+                      <option value="rounded">Rounded Square</option>
+                      <option value="square">Editorial Rectangle</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sub-label">Built-in Portrait Avatars</div>
+              <div id="avatar-presets" class="avatar-presets"></div>
+
+              <div class="photo-sliders">
+                <div class="form-field compact">
+                  <div class="range-label-row">
+                    <label for="photo-zoom-range">Photo Zoom</label>
+                    <span id="photo-zoom-val" class="range-val">100%</span>
+                  </div>
+                  <input type="range" id="photo-zoom-range" min="1" max="1.8" step="0.05" value="1" />
+                </div>
+                <div class="two-col-fields">
+                  <div class="form-field compact">
+                    <div class="range-label-row">
+                      <label for="photo-pan-x">Pan X</label>
+                      <span id="photo-pan-x-val" class="range-val">50%</span>
+                    </div>
+                    <input type="range" id="photo-pan-x" min="0" max="100" step="1" value="50" />
+                  </div>
+                  <div class="form-field compact">
+                    <div class="range-label-row">
+                      <label for="photo-pan-y">Pan Y</label>
+                      <span id="photo-pan-y-val" class="range-val">50%</span>
+                    </div>
+                    <input type="range" id="photo-pan-y" min="0" max="100" step="1" value="50" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-section">
+              <h2 class="panel-title">Identity &amp; Summary</h2>
+              <div class="form-field">
+                <label for="input-name">Full Name</label>
+                <input type="text" id="input-name" class="form-control" placeholder="e.g. Elena Vance" />
+              </div>
+              <div class="form-field">
+                <label for="input-title">Professional Title</label>
+                <input type="text" id="input-title" class="form-control" placeholder="e.g. Senior Product Strategist" />
+              </div>
+              <div class="form-field">
+                <label for="input-summary">Profile / Summary</label>
+                <textarea id="input-summary" class="form-control" rows="4" placeholder="Brief career summary..."></textarea>
+              </div>
+            </div>
+
+            <div class="panel-section">
+              <h2 class="panel-title">Contact Details</h2>
+              <div class="two-col-fields">
+                <div class="form-field">
+                  <label for="input-phone">Phone</label>
+                  <input type="text" id="input-phone" class="form-control" />
+                </div>
+                <div class="form-field">
+                  <label for="input-email">Email</label>
+                  <input type="email" id="input-email" class="form-control" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="input-location">Location / Address</label>
+                <input type="text" id="input-location" class="form-control" />
+              </div>
+              <div class="two-col-fields">
+                <div class="form-field">
+                  <label for="input-website">Website</label>
+                  <input type="text" id="input-website" class="form-control" />
+                </div>
+                <div class="form-field">
+                  <label for="input-linkedin">LinkedIn</label>
+                  <input type="text" id="input-linkedin" class="form-control" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: EXPERIENCE & PROJECTS -->
+          <section id="tab-experience" class="tab-panel" role="tabpanel">
+            <div class="privacy-callout" role="note">
+              <span class="privacy-pill">Zero API Key Required</span>
+              <span class="privacy-copy">Use <strong>+ XYZ Bullet</strong> on any role below to craft quantified achievements locally — no external AI keys stored in your browser.</span>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Work Experience</h2>
+                <button type="button" id="btn-add-experience" class="btn btn-outline btn-sm">+ Add Experience</button>
+              </div>
+              <div id="experience-list" class="card-list"></div>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Projects &amp; Achievements</h2>
+                <button type="button" id="btn-add-project" class="btn btn-outline btn-sm">+ Add Project</button>
+              </div>
+              <div id="projects-list" class="card-list"></div>
+            </div>
+          </section>
+
+          <!-- TAB 4: EDUCATION & CREDENTIALS -->
+          <section id="tab-education" class="tab-panel" role="tabpanel">
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Education</h2>
+                <button type="button" id="btn-add-education" class="btn btn-outline btn-sm">+ Add Education</button>
+              </div>
+              <div id="education-list" class="card-list"></div>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Certifications</h2>
+                <button type="button" id="btn-add-certification" class="btn btn-outline btn-sm">+ Add Certification</button>
+              </div>
+              <div id="certifications-list" class="card-list"></div>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Awards &amp; References</h2>
+                <button type="button" id="btn-add-award" class="btn btn-outline btn-sm">+ Add Item</button>
+              </div>
+              <div id="awards-list" class="card-list"></div>
+            </div>
+          </section>
+
+          <!-- TAB 5: SKILLS, LANGUAGES & INTERESTS -->
+          <section id="tab-skills" class="tab-panel" role="tabpanel">
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Skills &amp; Proficiency</h2>
+                <button type="button" id="btn-add-skill" class="btn btn-outline btn-sm">+ Add Skill</button>
+              </div>
+              <div id="skills-list" class="card-list"></div>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Languages</h2>
+                <button type="button" id="btn-add-language" class="btn btn-outline btn-sm">+ Add Language</button>
+              </div>
+              <div id="languages-list" class="card-list"></div>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-header-row">
+                <h2 class="panel-title">Interests</h2>
+                <button type="button" id="btn-add-interest" class="btn btn-outline btn-sm">+ Add Interest</button>
+              </div>
+              <div id="interests-list" class="card-list"></div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Right Live Preview Stage -->
+      <main class="preview-stage" aria-label="Live Curriculum Vitae Preview">
+        <div class="preview-toolbar">
+          <div class="preview-meta">
+            <span id="preview-template-name" class="meta-pill meta-template">Executive Navy &amp; Gold</span>
+            <span id="preview-paper-badge" class="meta-pill meta-paper">A4 • 210 × 297 mm</span>
+            <span id="preview-color-dots" class="meta-colors" aria-hidden="true"></span>
+            <span id="inline-edit-badge" class="meta-pill meta-edit">Click CV text to edit</span>
+          </div>
+
+          <div class="zoom-controls" aria-label="Preview Zoom Controls">
+            <button type="button" id="zoom-out" class="zoom-btn" title="Zoom out">−</button>
+            <span id="zoom-level" class="zoom-readout">80%</span>
+            <button type="button" id="zoom-in" class="zoom-btn" title="Zoom in">+</button>
+            <button type="button" id="zoom-fit" class="zoom-btn zoom-fit" title="Fit paper to screen">Fit</button>
+          </div>
+        </div>
+
+        <div id="preview-viewport" class="preview-viewport">
+          <div id="preview-scale-wrap" class="preview-scale-wrap">
+            <div id="cv-page" class="cv-page" data-template="executive-navy" data-paper-size="a4"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile View Toggle Bar (< 860px) -->
+    <nav class="mobile-view-bar" aria-label="Mobile View Switcher">
+      <button type="button" class="mobile-view-btn is-active" data-mobile-view="edit">Edit Content</button>
+      <button type="button" class="mobile-view-btn" data-mobile-view="templates">6 Templates</button>
+      <button type="button" class="mobile-view-btn" data-mobile-view="preview">Preview &amp; PDF</button>
+    </nav>
+  </div>
+
+  <!-- 6 Curriculum Vitae Templates Showcase Modal -->
+  <div id="templates-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="templates-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="templates-modal-title" class="modal-title">Curriculum Vitae Templates (6 Designs)</h2>
+          <p class="modal-subtitle">Select any template design below — your personal content, colors, and photo stay synchronized.</p>
+        </div>
+        <button type="button" id="btn-close-templates-modal" class="icon-btn modal-close" aria-label="Close Templates Modal">×</button>
+      </div>
+      <div id="templates-modal-grid" class="templates-modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Phone & Cross-Device Sync Modal -->
+  <div id="sync-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="sync-modal-title" class="modal-title">Phone &amp; Cross-Device Sync</h2>
+          <p class="modal-subtitle">Open your resume on your phone or transfer a complete backup — no login or external API key needed.</p>
+        </div>
+        <button type="button" id="btn-close-sync-modal" class="icon-btn modal-close" aria-label="Close Phone Sync Modal">×</button>
+      </div>
+
+      <div class="sync-grid">
+        <div class="sync-card">
+          <h3 class="sync-card-title">1. Scan QR Code or Copy Sync Link</h3>
+          <p class="sync-card-desc">Encodes your CV text, selected template, colors, and paper size inside the URL <code>#sync=</code> hash. Nothing is uploaded to any server.</p>
+          <div class="qr-row">
+            <div id="sync-qr-box" class="qr-box" aria-label="QR Code for Phone Sync"></div>
+            <div class="sync-url-col">
+              <label for="sync-url-input" class="sync-label">Shareable Phone Sync URL</label>
+              <input type="text" id="sync-url-input" class="form-control sync-url-input" readonly />
+              <div class="sync-btn-row">
+                <button type="button" id="btn-copy-sync-url" class="btn btn-primary btn-sm">Copy Sync Link</button>
+                <span id="sync-photo-note" class="sync-note"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sync-card">
+          <h3 class="sync-card-title">2. Full CV Backup File (Includes Uploaded Photo)</h3>
+          <p class="sync-card-desc">Export a portable <code>.json</code> file containing all CV sections plus your custom uploaded portrait photo, then import it on your phone or laptop.</p>
+          <div class="sync-btn-row">
+            <button type="button" id="btn-export-json" class="btn btn-outline btn-sm">Download CV Backup (.json)</button>
+            <label for="input-import-json" class="btn btn-subtle btn-sm" style="cursor:pointer;">Import Backup (.json)</label>
+            <input type="file" id="input-import-json" accept=".json,application/json" hidden />
+          </div>
+        </div>
+
+        <div class="sync-card sync-security-card">
+          <h3 class="sync-card-title">Security Note: Zero API Keys Stored</h3>
+          <p class="sync-card-desc">Unlike apps that ask for a BYOK Gemini API key in browser storage (which any XSS script or browser extension can read), ResumeCraft runs 100% locally in your browser with zero API keys.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
