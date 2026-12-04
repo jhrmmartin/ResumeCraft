@@ -253,6 +253,8 @@ function base64UrlToBytes(b64u) {
 export async function encodeResumeSyncUrl(resume) {
   const clean = JSON.parse(JSON.stringify(resume));
   clean.snapshots = [];
+  delete clean.targetJobDescription;
+  delete clean.scratchpadNotes;
   let strippedPhoto = false;
   if (clean.personalInfo?.photoDataUrl && clean.personalInfo.photoDataUrl.length > 1500) {
     delete clean.personalInfo.photoDataUrl;
