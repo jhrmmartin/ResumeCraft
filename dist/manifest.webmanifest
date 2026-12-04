@@ -1,0 +1,17 @@
+{
+  "name": "ResumeCraft by Roku",
+  "short_name": "ResumeCraft",
+  "description": "Local-first ATS-safe resume builder, parser, and vector PDF studio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#1c3d33",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

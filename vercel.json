@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|favicon\\.svg|og-cover\\.svg|manifest\\.webmanifest|cv-studio\\.html).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

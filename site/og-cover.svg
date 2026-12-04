@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="dots-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#1C3D33" fill-opacity="0.12" />
+    </pattern>
+    <pattern id="dots-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#F2EDE3" fill-opacity="0.10" />
+    </pattern>
+  </defs>
+
+  <!-- Dual Day & Night Split Backdrop -->
+  <rect width="630" height="630" fill="#F6F2EA" />
+  <rect width="630" height="630" fill="url(#dots-light)" />
+  <polygon points="620,0 1200,0 1200,630 560,630" fill="#101614" />
+  <polygon points="620,0 1200,0 1200,630 560,630" fill="url(#dots-dark)" />
+  <line x1="620" y1="0" x2="560" y2="630" stroke="#C84B28" stroke-width="4" />
+
+  <!-- Left Day Column: Brand & Value Proposition -->
+  <g transform="translate(64, 64)">
+    <!-- Atelier Logo -->
+    <rect width="56" height="56" rx="14" fill="#1C3D33" />
+    <path d="M16 12h16l8 8v24a3.5 3.5 0 0 1-3.5 3.5H16a3.5 3.5 0 0 1-3.5-3.5V15.5A3.5 3.5 0 0 1 16 12Z" fill="#FFFDF9" />
+    <path d="M32 12v8h8" fill="#E9E2D5" />
+    <rect x="18" y="23" width="14" height="2.8" rx="1.4" fill="#1C3D33" />
+    <rect x="18" y="29" width="16" height="2.2" rx="1.1" fill="#7D8C85" />
+    <circle cx="39" cy="39" r="9" fill="#C84B28" />
+    <path d="m42.3 35.7-4.7 4.7-1.7.4.4-1.7 4.7-4.7a.9.9 0 0 1 1.3 1.3Z" fill="#FFFDF9" />
+
+    <text x="72" y="26" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#1A2420">ResumeCraft</text>
+    <text x="72" y="47" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#5A6660">BY ROKU · MARTIN-IT-PORTFOLIO.VERCEL.APP</text>
+  </g>
+
+  <text x="64" y="210" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#1A2420">Build &amp; Polish</text>
+  <text x="64" y="268" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#1C3D33">ATS-Safe Resumes</text>
+  <text x="64" y="326" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#C84B28">&amp; 2×2 CVs — Free.</text>
+
+  <text x="64" y="382" font-family="system-ui, sans-serif" font-size="19" font-weight="500" fill="#46544D">
+    Built for university students, internship seekers &amp; fresh grads.
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(64, 425)">
+    <rect width="230" height="44" rx="12" fill="#1C3D33" />
+    <text x="20" y="27" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFDF9">Upload PDF / DOCX &amp; Polish</text>
+
+    <rect x="244" width="215" height="44" rx="12" fill="#FFFDF9" stroke="#CFC4B2" stroke-width="1.5" />
+    <text x="262" y="27" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1A2420">100% Free Vector PDF</text>
+
+    <rect y="58" width="238" height="44" rx="12" fill="#FDF1EC" stroke="#C84B28" stroke-width="1.5" />
+    <text x="18" y="85" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#8E2F15">1×1 · 2×2 · Passport CV</text>
+  </g>
+
+  <text x="64" y="576" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#1C3D33">resumecraft-green.vercel.app</text>
+
+  <!-- Right Night Column: White Paper Sheet + Glowing Mint ATS Gauge -->
+  <g transform="translate(680, 74)">
+    <!-- Back shadow card -->
+    <rect x="24" y="24" width="420" height="470" rx="14" fill="#17201D" stroke="#2D3C36" stroke-width="2" />
+    <!-- Crisp Physical White Paper Sheet -->
+    <rect x="0" y="0" width="420" height="470" rx="12" fill="#FFFFFF" />
+    <rect x="26" y="26" width="6" height="58" rx="3" fill="#C84B28" />
+    <text x="44" y="48" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#1C3D33">MAYA LIN SANTOS</text>
+    <text x="44" y="70" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#5A6660">B.S. Computer Science Senior · San Jose, CA</text>
+
+    <!-- 2x2 Portrait Box -->
+    <rect x="334" y="24" width="60" height="60" rx="6" fill="#EEF6F3" stroke="#1E6F5C" stroke-width="1.5" />
+    <circle cx="364" cy="46" r="11" fill="#1C3D33" />
+    <path d="M346 74c3-10 33-10 36 0" fill="#1C3D33" />
+
+    <line x1="26" y1="102" x2="394" y2="102" stroke="#E2D9CA" stroke-width="1.5" />
+
+    <text x="26" y="130" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1C3D33">EDUCATION</text>
+    <rect x="26" y="142" width="260" height="10" rx="4" fill="#CBD5E1" />
+    <rect x="26" y="160" width="210" height="8" rx="4" fill="#E2E8F0" />
+
+    <text x="26" y="200" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1C3D33">BEFORE vs AFTER AUTO-POLISH</text>
+    <rect x="26" y="214" width="368" height="46" rx="8" fill="#FEF2F2" stroke="#FECACA" />
+    <text x="38" y="233" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#DC2626">BEFORE: worked on react filters for student teams</text>
+    <text x="38" y="250" font-family="system-ui, sans-serif" font-size="10" fill="#991B1B">Passive verb · No measurable impact</text>
+
+    <rect x="26" y="270" width="368" height="58" rx="8" fill="#EEF6F3" stroke="#1E6F5C" />
+    <text x="38" y="290" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1E6F5C">AFTER XYZ POLISH:</text>
+    <text x="38" y="307" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Engineered React filters serving 600+ peers (99.9% uptime).</text>
+
+    <rect x="26" y="348" width="175" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+    <rect x="40" y="366" width="120" height="9" rx="4" fill="#94A3B8" />
+    <rect x="40" y="384" width="145" height="8" rx="4" fill="#CBD5E1" />
+    <rect x="40" y="402" width="110" height="8" rx="4" fill="#CBD5E1" />
+
+    <!-- Glowing Mint Night ATS Pill Overlay -->
+    <g transform="translate(226, 352)">
+      <rect width="210" height="86" rx="16" fill="#17201D" stroke="#4FD1A5" stroke-width="2" />
+      <circle cx="44" cy="43" r="24" stroke="#23302B" stroke-width="6" />
+      <circle cx="44" cy="43" r="24" stroke="#4FD1A5" stroke-width="6" stroke-dasharray="142 160" stroke-linecap="round" />
+      <text x="44" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#4FD1A5">98%</text>
+      <text x="82" y="38" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#F2EDE3">ATS-READY</text>
+      <text x="82" y="57" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#A6B2AB">Zero paywall traps</text>
+    </g>
+  </g>
+</svg>

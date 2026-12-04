@@ -1,10 +1,12 @@
 {
   "name": "resumecraft",
-  "version": "1.0.0",
-  "description": "ResumeCraft Studio — Curriculum Vitae Builder with 6 CV Templates, live editing, photo framing, color themes, paper sizes, print formatting, and PDF export.",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "ResumeCraft Studio — ATS Resume & 6-Template Curriculum Vitae Builder with PDF/Print Export and Phone Sync.",
   "scripts": {
-    "dev": "python3 -m http.server 5173",
-    "start": "python3 -m http.server 5173"
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "start": "node build.mjs --serve"
   },
   "private": true
 }
