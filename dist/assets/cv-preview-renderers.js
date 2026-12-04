@@ -188,6 +188,7 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
     });
 
     return e.jsxs('div', {
+      className: 'cv-print-root',
       style: {
         display: 'grid',
         gridTemplateColumns: '32% 68%',
@@ -410,6 +411,7 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
     };
 
     return e.jsxs('div', {
+      className: 'cv-print-root',
       style: {
         display: 'flex',
         flexDirection: 'column',
@@ -419,8 +421,7 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
         color: '#1f2937',
         fontFamily: fonts.body,
         fontSize: `${10.8 * scale}px`,
-        position: 'relative',
-        overflow: 'hidden'
+        position: 'relative'
       },
       children: [
         e.jsxs('header', {
@@ -431,7 +432,8 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
             display: 'flex',
             alignItems: 'center',
             gap: '24px',
-            position: 'relative'
+            position: 'relative',
+            overflow: 'hidden'
           },
           children: [
             e.jsx('svg', {
@@ -598,6 +600,7 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
     });
 
     return e.jsxs('div', {
+      className: 'cv-print-root',
       style: {
         display: 'grid',
         gridTemplateColumns: '33% 67%',
@@ -768,6 +771,7 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
     });
 
     return e.jsxs('div', {
+      className: 'cv-print-root',
       style: {
         display: 'grid',
         gridTemplateColumns: '40% 60%',
@@ -874,6 +878,7 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
     });
 
     return e.jsxs('div', {
+      className: 'cv-print-root',
       style: {
         display: 'flex',
         flexDirection: 'column',
@@ -1003,6 +1008,7 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
   });
 
   return e.jsxs('div', {
+    className: 'cv-print-root',
     style: {
       display: 'grid',
       gridTemplateColumns: '35% 65%',

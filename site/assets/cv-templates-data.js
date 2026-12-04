@@ -339,8 +339,25 @@ export async function encodeResumeSyncUrl(resume) {
     qrCompact.skills = qrCompact.skills.slice(0, 3);
     qrUrl = await compressObjToUrl(qrCompact, origin);
   }
-  if (qrUrl.length > 2850 && qrCompact.summary) {
-    qrCompact.summary = String(qrCompact.summary).slice(0, 220);
+  if (qrUrl.length > 2750 && qrCompact.summary) {
+    qrCompact.summary = String(qrCompact.summary).slice(0, 180);
+    qrUrl = await compressObjToUrl(qrCompact, origin);
+  }
+  if (qrUrl.length > 2750) {
+    for (const sec of ['experience', 'projects', 'education', 'leadership']) {
+      if (Array.isArray(qrCompact[sec])) {
+        qrCompact[sec] = qrCompact[sec].map(item => ({
+          ...item,
+          bullets: Array.isArray(item.bullets) ? item.bullets.slice(0, 1) : item.bullets
+        }));
+      }
+    }
+    qrUrl = await compressObjToUrl(qrCompact, origin);
+  }
+  if (qrUrl.length > 2750) {
+    delete qrCompact.leadership;
+    delete qrCompact.certifications;
+    delete qrCompact.customItems;
     qrUrl = await compressObjToUrl(qrCompact, origin);
   }
   return { url: qrUrl, strippedPhoto };
