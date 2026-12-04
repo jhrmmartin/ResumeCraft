@@ -56,6 +56,27 @@ export function renderCvTemplatePdf({ resume, t, Document, Page, View, Image, Te
   const visibleEdu = (resume.education || []).filter(x => x.visible !== false && (x.school?.trim() || x.degree?.trim()));
   const visibleProj = (resume.projects || []).filter(x => x.visible !== false && x.name?.trim());
   const visibleCerts = (resume.certifications || []).filter(x => x.visible !== false && x.name?.trim());
+  const visibleCustom = (resume.customItems || []).filter(x => x.visible !== false && (x.heading?.trim() || x.subheading?.trim() || getVisibleBullets(x.bullets).length > 0));
+  const renderCustomPdf = (titleColor) => visibleCustom.length > 0 && t.jsxs(View, {
+    style: { marginTop: 8 },
+    children: [
+      t.jsx(Text, { style: { fontFamily: fontBold, fontSize: 10, letterSpacing: 1, color: titleColor, marginBottom: 4 }, children: (resume.sectionTitles?.custom || "ADDITIONAL INFORMATION & REFERENCES").toUpperCase() }),
+      visibleCustom.map(ci => t.jsxs(View, {
+        style: { marginBottom: 5 },
+        children: [
+          t.jsxs(View, {
+            style: { flexDirection: "row", justifyContent: "space-between" },
+            children: [
+              t.jsx(Text, { style: { fontFamily: fontBold, fontSize: 8.9 }, children: ci.heading || "" }),
+              ci.dateRange && t.jsx(Text, { style: { fontSize: 8.2, color: "#475563" }, children: ci.dateRange })
+            ]
+          }),
+          ci.subheading && t.jsx(Text, { style: { fontSize: 8.4, color: "#475563" }, children: ci.subheading }),
+          renderBulletsPdf(ci.bullets)
+        ]
+      }, ci.id))
+    ]
+  });
   const skillChips = extractSkillChips(resume);
 
   const serifMode = resume.theme?.fontPairing === 'serif';
@@ -419,7 +440,8 @@ export function renderCvTemplatePdf({ resume, t, Document, Page, View, Image, Te
                     ]
                   })
                 ]
-              })
+              }),
+              renderCustomPdf(isCentered ? colors.accent : '#111827')
             ]
           }, 'body')
         ]

@@ -105,6 +105,29 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
   const visibleProj = (resume.projects || []).filter(x => x.visible !== false && x.name?.trim());
   const visibleCerts = (resume.certifications || []).filter(x => x.visible !== false && x.name?.trim());
   const visibleLead = (resume.leadership || []).filter(x => x.visible !== false && (x.organization?.trim() || x.role?.trim()));
+  const visibleCustom = (resume.customItems || []).filter(x => x.visible !== false && (x.heading?.trim() || x.subheading?.trim() || getVisibleBullets(x.bullets).length > 0));
+  const renderCustomSec = (headFn) => visibleCustom.length > 0 && e.jsxs("section", {
+    children: [
+      headFn(resume.sectionTitles?.custom || "Additional Information & References"),
+      visibleCustom.map(ci => {
+        const bullets = getVisibleBullets(ci.bullets);
+        return e.jsxs("div", {
+          style: { marginBottom: "6px" },
+          children: [
+            e.jsxs("div", {
+              style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "8px" },
+              children: [
+                e.jsx("strong", { style: { fontSize: `${10.4 * scale}px` }, children: ci.heading }),
+                ci.dateRange?.trim() && e.jsx("span", { style: { fontSize: `${9.6 * scale}px`, color: colors.accent }, children: ci.dateRange })
+              ]
+            }),
+            ci.subheading?.trim() && e.jsx("div", { style: { fontSize: `${9.8 * scale}px`, color: "#475569" }, children: ci.subheading }),
+            bullets.length > 0 && e.jsx("ul", { style: { margin: "2px 0 0", paddingLeft: "16px", fontSize: `${9.8 * scale}px` }, children: bullets.map(b => e.jsx("li", { children: b.text }, b.id)) })
+          ]
+        }, ci.id);
+      })
+    ]
+  });
   const skillChips = extractSkillChips(resume);
   const showPhoto = pi.photoShape !== 'hidden';
   const fonts = getFontFamilies(resume.theme?.fontPairing, headingFontFamily, bodyFontFamily);
@@ -356,7 +379,8 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
                   })
                 })
               ]
-            })
+            }),
+            renderCustomSec(mainHeading)
           ]
         })
       ]
@@ -546,7 +570,8 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
                   ]
                 })
               ]
-            })
+            }),
+            renderCustomSec(mtHead)
           ]
         })
       ]
@@ -724,7 +749,8 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
                   }, edu.id);
                 })
               ]
-            })
+            }),
+            renderCustomSec(ctMainH)
           ]
         })
       ]
@@ -830,7 +856,8 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
                   ]
                 }, exp.id))
               ]
-            })
+            }),
+            renderCustomSec(mbH)
           ]
         })
       ]
@@ -958,7 +985,8 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
                   ]
                 })
               ]
-            })
+            }),
+            renderCustomSec(ctlH)
           ]
         })
       ]
@@ -1065,7 +1093,8 @@ export function renderCvTemplatePreview({ resume, e, paper, bodyFontFamily, head
                     })
                   ]
                 }, exp.id);
-              })
+              }),
+            renderCustomSec(t => e.jsx('h2', { style: { margin: '0 0 8px', fontFamily: fonts.heading, fontSize: `${13 * scale}px`, fontWeight: 500, letterSpacing: '0.22em', color: colors.accent, textTransform: 'uppercase' }, children: t }))
             ]
           }),
           visibleProj.length > 0 && e.jsxs('section', {
