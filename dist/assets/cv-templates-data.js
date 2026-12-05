@@ -276,20 +276,23 @@ function restoreIds(obj) {
   if (!obj || typeof obj !== 'object') return obj;
   const fixArr = (arr, pfx) => (Array.isArray(arr) ? arr.map(item => {
     const next = { id: item.id || uid(pfx), visible: item.visible !== false, ...item };
-    if (Array.isArray(next.bullets)) {
-      next.bullets = next.bullets.map(b => (typeof b === 'string' ? { id: uid('b'), text: b, visible: true } : { id: b.id || uid('b'), visible: b.visible !== false, ...b }));
-    }
+    next.bullets = Array.isArray(next.bullets)
+      ? next.bullets.map(b => (typeof b === 'string' ? { id: uid('b'), text: b, visible: true } : { id: b.id || uid('b'), visible: b.visible !== false, text: b.text || '', ...b }))
+      : [];
     return next;
   }) : []);
-  if (obj.experience) obj.experience = fixArr(obj.experience, 'exp');
-  if (obj.education) obj.education = fixArr(obj.education, 'edu');
-  if (obj.projects) obj.projects = fixArr(obj.projects, 'proj');
-  if (obj.skills) obj.skills = fixArr(obj.skills, 'sk');
-  if (obj.certifications) obj.certifications = fixArr(obj.certifications, 'cert');
-  if (obj.leadership) obj.leadership = fixArr(obj.leadership, 'lead');
-  if (obj.publications) obj.publications = fixArr(obj.publications, 'pub');
-  if (obj.customItems) obj.customItems = fixArr(obj.customItems, 'cust');
-  if (obj.coreHighlights) obj.coreHighlights = fixArr(obj.coreHighlights, 'hl');
+  obj.coreHighlights = fixArr(obj.coreHighlights, 'hl');
+  obj.experience = fixArr(obj.experience, 'exp');
+  obj.education = fixArr(obj.education, 'edu');
+  obj.projects = fixArr(obj.projects, 'proj');
+  obj.skills = fixArr(obj.skills, 'sk').map(s => ({ items: [], functionalBullets: [], ...s }));
+  obj.certifications = fixArr(obj.certifications, 'cert');
+  obj.leadership = fixArr(obj.leadership, 'lead');
+  obj.publications = fixArr(obj.publications, 'pub');
+  obj.customItems = fixArr(obj.customItems, 'cust');
+  obj.summary = obj.summary || '';
+  obj.personalInfo = { fullName: '', headline: '', email: '', phone: '', location: '', linkedin: '', github: '', website: '', ...(obj.personalInfo || {}) };
+  obj.theme = { accentColor: '#1c3d33', fontPairing: 'sans', paperSize: 'LETTER', density: 'balanced', ...(obj.theme || {}) };
   return obj;
 }
 
