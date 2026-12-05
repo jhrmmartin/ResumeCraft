@@ -527,7 +527,7 @@ export function generateQrSvg(text) {
   }
   for (const ar of QR_ALIGN_POS[ver]) {
     for (const ac of QR_ALIGN_POS[ver]) {
-      if (isFunc[ar][ac]) continue;
+      if ((ar <= 8 && ac <= 8) || (ar <= 8 && ac >= size - 8) || (ar >= size - 8 && ac <= 8)) continue;
       for (let dr = -2; dr <= 2; dr++) {
         for (let dc = -2; dc <= 2; dc++) {
           setFunc(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);

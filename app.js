@@ -1732,7 +1732,7 @@ function generateQrSvg(text) {
   const align = QR_ALIGN_POS[ver];
   for (const ar of align) {
     for (const ac of align) {
-      if (isFunc[ar][ac]) continue;
+      if ((ar <= 8 && ac <= 8) || (ar <= 8 && ac >= size - 8) || (ar >= size - 8 && ac <= 8)) continue;
       for (let dr = -2; dr <= 2; dr++) {
         for (let dc = -2; dc <= 2; dc++) {
           setFunc(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
